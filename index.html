@@ -18,12 +18,32 @@
 .gold-spark{position:fixed;width:5px;height:5px;border-radius:50%;background:#ffe5a0;box-shadow:0 0 9px 2px #ffb82e;pointer-events:none;z-index:2147483646;animation:gold-fade .65s ease-out forwards;}
 @keyframes gold-fade{from{opacity:1;transform:translate(-50%,-50%) scale(1)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.1)}}
 </style><style id="cinematic-v6">
-#first-intro{position:fixed;inset:0;z-index:2147483647;background:#000;display:grid;place-items:center;pointer-events:none;animation:firstIntroExit .75s 2s both;}
+#first-intro{position:fixed;inset:0;z-index:2147483647;background:#000;display:grid;place-items:center;pointer-events:none;animation:firstIntroExit .75s 2.75s both;}
 #first-intro span{padding:24px;text-align:center;color:#ffd36e;font-size:clamp(24px,5vw,58px);font-weight:700;letter-spacing:-.025em;text-shadow:0 0 30px #c38a354d;animation:firstIntroText .85s both;}
 @keyframes firstIntroText{from{opacity:0;transform:translateY(12px);filter:blur(7px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 @keyframes firstIntroExit{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}
-.hero-grid{transform:perspective(1400px) rotateY(var(--first-ry,0deg)) rotateX(var(--first-rx,0deg));transition:transform .35s ease-out;transform-origin:center;}
-@media(prefers-reduced-motion:reduce){#first-intro{display:none}.hero-grid{transform:none!important;transition:none!important}}
+.hero-grid{transform:perspective(1400px) rotateY(var(--first-ry,0deg)) rotateX(var(--first-rx,0deg));transition:transform .35s ease-out!important;transform-origin:center;}
+
+</style>
+<style id="first-section-motion">
+#story, #journey, #community{position:relative;isolation:isolate;}
+#story{background:radial-gradient(ellipse at 87% 45%,#ffb93208,transparent 58%);}
+#journey{background:radial-gradient(ellipse at 15% 80%,#8150dd09,transparent 65%);}
+#community{background:radial-gradient(ellipse at 90% 35%,#ffcf6908,transparent 55%);}
+.first-reveal.first-entered{animation:firstSectionReveal .7s cubic-bezier(.2,.8,.2,1) var(--reveal-delay,0ms) backwards;}
+@keyframes firstSectionReveal{from{opacity:.12;transform:translateY(25px);}to{opacity:1;transform:translateY(0);}}
+#story .first-quote,#journey .step,#community .link-card{position:relative;isolation:isolate;transform:perspective(850px) rotateX(var(--card-rx,0deg)) rotateY(var(--card-ry,0deg)) translateY(var(--card-lift,0px));transition:transform .28s ease-out,border-color .28s ease-out,box-shadow .28s ease-out!important;}
+#story .first-quote::before,#journey .step::before,#community .link-card::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:-1;background:radial-gradient(circle at var(--card-x,50%) var(--card-y,50%),#ffcf6926,transparent 65%);opacity:0;transition:opacity .3s ease!important;}
+#story .first-quote:hover,#journey .step:hover,#community .link-card:hover,#community .link-card:focus-visible{--card-lift:-5px;border-color:#ffcf697d;box-shadow:0 12px 38px #0006,0 0 24px #ffcf6912;}
+#story .first-quote:hover::before,#journey .step:hover::before,#community .link-card:hover::before{opacity:1;}
+#story .first-quote{background:linear-gradient(125deg,#2c2112,#15151d 55%,#292013);background-size:230% 230%;}
+#story .first-quote::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 25% 35%,#ffc6581a,transparent 66%);animation:firstQuoteGlow 6s ease-in-out infinite alternate;}
+@keyframes firstQuoteGlow{from{opacity:.25}to{opacity:1}}
+#story .first-quote strong{color:#ffd36e;text-shadow:0 0 24px #ffbd3938;}
+#community .link-card .icon{transition:transform .3s ease,background .3s ease!important}
+#community .link-card:hover .icon,#community .link-card:focus-visible .icon{transform:translateY(-3px) scale(1.09);background:#ffcf6920;}
+@media(prefers-reduced-motion:reduce){.first-reveal.first-entered{animation-name:firstSectionFade;}#story .first-quote::after{animation:none;}}
+@keyframes firstSectionFade{from{opacity:.25}to{opacity:1}}
 </style>
 </head>
 <body>
@@ -52,6 +72,52 @@ function hide(){ring.style.visibility='hidden'}
 document.documentElement.addEventListener('mouseleave',hide);window.addEventListener('blur',hide);window.addEventListener('touchstart',hide,{passive:true});
 })();
 </script><script id="first-v6-motion">
-(()=>{const intro=document.getElementById('first-intro');if(intro){setTimeout(()=>intro.remove(),2850);intro.addEventListener('animationend',e=>{if(e.animationName==='firstIntroExit')intro.remove()});}const hero=document.querySelector('.hero-grid');if(!hero)return;const reset=()=>{hero.style.setProperty('--first-ry','0deg');hero.style.setProperty('--first-rx','0deg')};window.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const x=e.clientX/Math.max(innerWidth,1)*2-1;const y=e.clientY/Math.max(innerHeight,1)*2-1;hero.style.setProperty('--first-ry',(-x*3).toFixed(2)+'deg');hero.style.setProperty('--first-rx',(y*1.6).toFixed(2)+'deg')},{passive:true});document.documentElement.addEventListener('pointerleave',reset);window.addEventListener('blur',reset);})();
+(()=>{const intro=document.getElementById('first-intro');if(intro){setTimeout(()=>intro.remove(),3600);intro.addEventListener('animationend',e=>{if(e.animationName==='firstIntroExit')intro.remove()});}const hero=document.querySelector('.hero-grid');if(!hero)return;const reset=()=>{hero.style.setProperty('--first-ry','0deg');hero.style.setProperty('--first-rx','0deg')};window.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const x=e.clientX/Math.max(innerWidth,1)*2-1;const y=e.clientY/Math.max(innerHeight,1)*2-1;hero.style.setProperty('--first-ry',(-x*6).toFixed(2)+'deg');hero.style.setProperty('--first-rx',(y*3).toFixed(2)+'deg')},{passive:true});document.documentElement.addEventListener('pointerleave',reset);window.addEventListener('blur',reset);})();
+</script>
+<script id="first-section-motion-script">
+(function(){
+ const quote=document.querySelector('#story .quote');
+ if(quote)quote.classList.add('first-quote');
+ const groups=[
+   ['#story .story > div:first-child > *',70],
+   ['#story .quote',80],
+   ['#journey .section-head > *',75],
+   ['#journey .step',115],
+   ['#community .section-head > *',75],
+   ['#community .link-card',115]
+ ];
+ if('IntersectionObserver' in window){
+   const observer=new IntersectionObserver(entries=>{
+     for(const entry of entries){
+       if(!entry.isIntersecting)continue;
+       entry.target.classList.add('first-entered');
+       observer.unobserve(entry.target);
+     }
+   },{threshold:.12});
+   for(const [selector,stagger] of groups){
+     document.querySelectorAll(selector).forEach((el,i)=>{
+       el.classList.add('first-reveal');
+       el.style.setProperty('--reveal-delay',Math.min(i*stagger,280)+'ms');
+       observer.observe(el);
+     });
+   }
+ }
+ const cards=document.querySelectorAll('#story .quote,#journey .step,#community .link-card');
+ for(const card of cards){
+   function reset(){card.style.setProperty('--card-rx','0deg');card.style.setProperty('--card-ry','0deg');card.style.setProperty('--card-x','50%');card.style.setProperty('--card-y','50%');}
+   card.addEventListener('pointermove',e=>{
+     if(e.pointerType==='touch')return;
+     const r=card.getBoundingClientRect();
+     const x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
+     const y=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));
+     card.style.setProperty('--card-x',(x*100).toFixed(1)+'%');
+     card.style.setProperty('--card-y',(y*100).toFixed(1)+'%');
+     card.style.setProperty('--card-ry',((x-.5)*8).toFixed(2)+'deg');
+     card.style.setProperty('--card-rx',((.5-y)*8).toFixed(2)+'deg');
+   },{passive:true});
+   card.addEventListener('pointerleave',reset);
+   card.addEventListener('pointercancel',reset);
+ }
+})();
 </script>
 </body></html>
